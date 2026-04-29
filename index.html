@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mud Masters — Road to 13 June</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- iOS PWA -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MudMasters">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<!-- Splash / misc -->
+<meta name="application-name" content="MudMasters">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --bg2: #161616;
+    --bg3: #1e1e1e;
+    --bg4: #252525;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0ede8;
+    --text2: #888880;
+    --text3: #555550;
+    --accent: #c8f135;
+    --accent2: #a8d420;
+    --accent-dim: rgba(200,241,53,0.12);
+    --accent-dim2: rgba(200,241,53,0.06);
+    --red: #ff4d4d;
+    --orange: #ff8c42;
+    --blue: #4da6ff;
+    --teal: #3ecfaa;
+    --purple: #b47aff;
+    --r: 6px;
+    --r2: 10px;
+    --r3: 14px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: var(--safe-bottom);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-y;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,15,15,0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-end; justify-content: space-between;
+    padding: 0 24px 0;
+    padding-top: var(--safe-top);
+    height: calc(56px + var(--safe-top));
+    padding-bottom: 0;
+  }
+  nav > * { margin-bottom: 10px; }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 20px; letter-spacing: 0.04em;
+    color: var(--accent); text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--text2); font-weight: 300; }
+  .nav-tabs { display: flex; gap: 2px; }
+  .nav-tab {
+    padding: 6px 16px; border-radius: var(--r); border: none;
+    background: transparent; color: var(--text2);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; cursor: pointer; transition: all 0.15s;
+  }
+  .nav-tab:hover { color: var(--text); background: var(--bg3); }
+  .nav-tab.active { background: var(--accent-dim); color: var(--accent); }
+  .nav-race {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.05em;
+    color: var(--text3); text-transform: uppercase;
+  }
+  .nav-race span { color: var(--accent); }
+
+  /* PAGES */
+  .page { display: none; padding-top: calc(56px + var(--safe-top)); min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ========== TODAY PAGE ========== */
+  .today-hero {
+    padding: 40px 24px 32px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .today-meta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text3); margin-bottom: 8px;
+  }
+  .today-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 6vw, 60px); font-weight: 800; line-height: 1;
+    color: var(--text); text-transform: uppercase; margin-bottom: 4px;
+  }
+  .today-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 400; color: var(--text2);
+    margin-bottom: 20px;
+  }
+  .today-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 99px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .badge-green { background: rgba(62,207,170,0.15); color: var(--teal); }
+  .badge-orange { background: rgba(255,140,66,0.15); color: var(--orange); }
+  .badge-red { background: rgba(255,77,77,0.15); color: var(--red); }
+  .badge-blue { background: rgba(77,166,255,0.15); color: var(--blue); }
+  .badge-accent { background: var(--accent-dim); color: var(--accent); }
+  .badge-purple { background: rgba(180,122,255,0.15); color: var(--purple); }
+
+  .progress-bar-wrap {
+    background: var(--bg3); border-radius: var(--r);
+    overflow: hidden; height: 4px; margin-bottom: 6px;
+  }
+  .progress-bar-fill {
+    height: 4px; background: var(--accent);
+    border-radius: var(--r); transition: width 1s ease;
+  }
+  .progress-label {
+    font-size: 12px; color: var(--text3);
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.04em;
+  }
+  .progress-label span { color: var(--accent); }
+
+  .today-nav {
+    display: flex; gap: 8px; padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2); overflow-x: auto;
+  }
+  .today-nav::-webkit-scrollbar { display: none; }
+  .section-tab {
+    white-space: nowrap; padding: 6px 14px;
+    border-radius: var(--r); border: 1px solid var(--border2);
+    background: transparent; color: var(--text2);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; cursor: pointer; transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .section-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .section-tab.active { background: var(--accent); color: #0f0f0f; border-color: var(--accent); }
+
+  .today-body { padding: 24px; max-width: 900px; }
+
+  .section-block { display: none; }
+  .section-block.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--r3); padding: 20px;
+    margin-bottom: 12px; transition: border-color 0.15s;
+  }
+  .card:hover { border-color: var(--border2); }
+  .card-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; margin-bottom: 12px; gap: 12px;
+  }
+  .card-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text3); margin-bottom: 4px;
+  }
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 700; color: var(--text);
+    line-height: 1.2;
+  }
+  .card-macros {
+    font-size: 13px; color: var(--text2); margin-top: 4px;
+  }
+  .card-body { font-size: 14px; color: var(--text2); line-height: 1.7; }
+  .card-toggle {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 6px 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--text2);
+    cursor: pointer; white-space: nowrap; transition: all 0.15s; flex-shrink: 0;
+  }
+  .card-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .card-detail { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .card-detail.open { display: block; }
+  .detail-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text3); margin-bottom: 8px; margin-top: 14px;
+  }
+  .detail-label:first-child { margin-top: 0; }
+  .ing-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .ing-list li {
+    font-size: 13px; color: var(--text2); padding: 5px 10px;
+    background: var(--bg3); border-radius: var(--r); line-height: 1.4;
+  }
+  .method-text { font-size: 14px; color: var(--text2); line-height: 1.7; }
+  .tip-box {
+    margin-top: 12px; padding: 10px 14px;
+    background: var(--accent-dim2); border: 1px solid rgba(200,241,53,0.2);
+    border-radius: var(--r2);
+  }
+  .tip-box p { font-size: 13px; color: var(--accent); line-height: 1.5; }
+  .warn-box {
+    margin-top: 12px; padding: 10px 14px;
+    background: rgba(255,77,77,0.08); border: 1px solid rgba(255,77,77,0.2);
+    border-radius: var(--r2);
+  }
+  .warn-box p { font-size: 13px; color: var(--red); line-height: 1.5; }
+
+  /* Exercise card */
+  .exercise-grid { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .ex-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: var(--bg3);
+    border-radius: var(--r); border: 1px solid var(--border);
+  }
+  .ex-name { font-size: 14px; color: var(--text); font-weight: 500; }
+  .ex-sets {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .ex-note { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  /* Macro summary */
+  .macro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+  .macro-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--r2); padding: 14px 12px; text-align: center;
+  }
+  .macro-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px; font-weight: 800; color: var(--text); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .macro-val.accent { color: var(--accent); }
+  .macro-unit { font-size: 11px; color: var(--text3); }
+
+  /* Section header */
+  .section-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  }
+  .section-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--accent); text-transform: uppercase;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 700; color: var(--text);
+    text-transform: uppercase; letter-spacing: 0.02em;
+  }
+
+  /* Timeline (race day) */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item {
+    display: flex; gap: 16px; position: relative; padding-bottom: 20px;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-left { display: flex; flex-direction: column; align-items: center; min-width: 64px; }
+  .tl-time-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    white-space: nowrap;
+  }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--bg3); border: 2px solid var(--border2);
+    margin: 6px 0; flex-shrink: 0;
+  }
+  .tl-dot.highlight { background: var(--accent); border-color: var(--accent); }
+  .tl-dot.race { background: var(--red); border-color: var(--red); }
+  .tl-line {
+    width: 1px; flex: 1; background: var(--border); min-height: 20px;
+  }
+  .tl-item:last-child .tl-line { display: none; }
+  .tl-right { flex: 1; padding-bottom: 4px; }
+  .tl-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px;
+  }
+  .tl-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* Day nav arrows */
+  .day-nav-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 24px; border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .day-nav-btn {
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: var(--r); padding: 7px 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--text2); cursor: pointer;
+    transition: all 0.15s;
+  }
+  .day-nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .day-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .day-counter {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; color: var(--text3); letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .day-counter span { color: var(--text2); }
+
+  /* ========== KITCHEN PAGE ========== */
+  .kitchen-body { padding: 24px; max-width: 900px; }
+  .week-selector {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px;
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .week-sel-btn {
+    padding: 6px 14px; border-radius: var(--r);
+    border: 1px solid var(--border2); background: transparent;
+    color: var(--text2); font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; cursor: pointer; transition: all 0.15s;
+  }
+  .week-sel-btn:hover { color: var(--text); border-color: var(--border2); }
+  .week-sel-btn.active { background: var(--accent); color: #0f0f0f; border-color: var(--accent); }
+
+  .shop-section { margin-bottom: 28px; }
+  .shop-cat-header {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text3);
+    padding: 0 0 10px; margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .shop-cat-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .shop-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+  .shop-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px; background: var(--bg2);
+    border: 1px solid var(--border); border-radius: var(--r2);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .shop-item:hover { border-color: var(--border2); }
+  .shop-item.done { opacity: 0.45; }
+  .shop-item.done .shop-name { text-decoration: line-through; }
+  .check-box {
+    width: 18px; height: 18px; border-radius: 4px;
+    border: 1.5px solid var(--border2); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px; transition: all 0.15s;
+  }
+  .shop-item.done .check-box { background: var(--accent); border-color: var(--accent); }
+  .check-mark {
+    width: 10px; height: 6px; border-left: 2px solid #0f0f0f;
+    border-bottom: 2px solid #0f0f0f; transform: rotate(-45deg) translateY(-1px);
+    display: none;
+  }
+  .shop-item.done .check-mark { display: block; }
+  .shop-name { font-size: 14px; color: var(--text); line-height: 1.3; }
+  .shop-qty { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  .prep-order-card {
+    background: var(--bg2); border: 1px solid rgba(200,241,53,0.2);
+    border-radius: var(--r3); padding: 20px; margin-bottom: 24px;
+  }
+  .prep-step {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+  }
+  .prep-step:last-child { border-bottom: none; padding-bottom: 0; }
+  .prep-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 800; color: var(--accent);
+    min-width: 28px; line-height: 1;
+  }
+  .prep-text { font-size: 14px; color: var(--text2); line-height: 1.6; }
+  .prep-text strong { color: var(--text); font-weight: 500; }
+
+  /* Recipe cards */
+  .recipe-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--r3); overflow: hidden; margin-bottom: 12px;
+  }
+  .recipe-header {
+    padding: 16px 20px; display: flex; align-items: center;
+    justify-content: space-between; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .recipe-header:hover { background: var(--bg3); }
+  .recipe-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 700; color: var(--text);
+  }
+  .recipe-sub { font-size: 13px; color: var(--text2); margin-top: 3px; }
+  .recipe-body { display: none; padding: 0 20px 20px; border-top: 1px solid var(--border); }
+  .recipe-body.open { display: block; padding-top: 16px; }
+  .chevron {
+    color: var(--text3); font-size: 18px; transition: transform 0.2s;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* ========== OVERVIEW PAGE ========== */
+  .overview-body { padding: 24px; max-width: 1100px; }
+  .week-grid {
+    display: grid; gap: 16px; margin-bottom: 32px;
+  }
+  .week-block {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--r3); overflow: hidden;
+  }
+  .week-block-header {
+    padding: 14px 20px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .week-block-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 800; color: var(--text);
+    text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .week-block-sub { font-size: 12px; color: var(--text3); }
+  .days-strip {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    border-bottom: none;
+  }
+  .day-cell {
+    padding: 12px 8px; border-right: 1px solid var(--border);
+    cursor: pointer; transition: background 0.12s;
+    position: relative;
+  }
+  .day-cell:last-child { border-right: none; }
+  .day-cell:hover { background: var(--bg3); }
+  .day-cell.today { background: var(--accent-dim); }
+  .day-cell.past { opacity: 0.5; }
+  .day-cell.race { background: rgba(255,77,77,0.08); }
+  .dc-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text3); margin-bottom: 4px;
+  }
+  .dc-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 800; color: var(--text);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .day-cell.today .dc-num { color: var(--accent); }
+  .day-cell.race .dc-num { color: var(--red); }
+  .dc-activities { display: flex; flex-direction: column; gap: 3px; }
+  .dc-pill {
+    font-size: 10px; font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 2px 6px; border-radius: 3px; display: inline-block;
+  }
+  .dc-pill-gym { background: rgba(77,166,255,0.15); color: var(--blue); }
+  .dc-pill-run { background: rgba(200,241,53,0.12); color: var(--accent); }
+  .dc-pill-bike { background: rgba(62,207,170,0.12); color: var(--teal); }
+  .dc-pill-hockey { background: rgba(180,122,255,0.15); color: var(--purple); }
+  .dc-pill-rest { background: var(--bg3); color: var(--text3); }
+  .dc-pill-race { background: rgba(255,77,77,0.15); color: var(--red); }
+  .dc-pill-shop { background: rgba(255,140,66,0.12); color: var(--orange); }
+
+  /* Intensity dots row */
+  .intensity-legend { display: flex; gap: 16px; padding: 10px 20px; border-top: 1px solid var(--border); }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text3); font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 4px; }
+
+  /* Countdown */
+  .countdown-bar {
+    padding: 12px 24px; background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 20px;
+  }
+  .cd-item { text-align: center; }
+  .cd-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px; font-weight: 800; color: var(--accent); line-height: 1;
+  }
+  .cd-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; font-family: 'Barlow Condensed', sans-serif; }
+  .cd-sep { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 300; color: var(--border2); }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 12px; }
+    .today-hero { padding: 24px 16px 20px; }
+    .today-nav { padding: 12px 16px; }
+    .today-body, .kitchen-body, .overview-body { padding: 16px; }
+    .macro-grid { grid-template-columns: repeat(2,1fr); }
+    .nav-race { display: none; }
+    .days-strip { grid-template-columns: repeat(4, 1fr); }
+    .day-cell:nth-child(n+5) { border-top: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Mud<span>Masters</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('today')">Today</button>
+    <button class="nav-tab" onclick="showPage('kitchen')">Kitchen</button>
+    <button class="nav-tab" onclick="showPage('overview')">Overview</button>
+  </div>
+  <div class="nav-race">Race: <span id="countdown-inline">—</span></div>
+</nav>
+
+<!-- ============ TODAY PAGE ============ -->
+<div class="page active" id="page-today">
+  <div id="today-hero"></div>
+  <div class="day-nav-bar">
+    <button class="day-nav-btn" id="btn-prev" onclick="navigateDay(-1)">← Prev</button>
+    <div class="day-counter">Day <span id="day-counter-num">1</span> of <span>42</span></div>
+    <button class="day-nav-btn" id="btn-next" onclick="navigateDay(1)">Next →</button>
+  </div>
+  <div class="today-nav" id="section-tabs"></div>
+  <div class="today-body" id="today-sections"></div>
+</div>
+
+<!-- ============ KITCHEN PAGE ============ -->
+<div class="page" id="page-kitchen">
+  <div class="week-selector" id="week-selector"></div>
+  <div class="kitchen-body" id="kitchen-body"></div>
+</div>
+
+<!-- ============ OVERVIEW PAGE ============ -->
+<div class="page" id="page-overview">
+  <div class="countdown-bar" id="countdown-bar"></div>
+  <div class="overview-body" id="overview-body"></div>
+</div>
+
+<script>
+// ======== DATA ========
+
+const RACE_DATE = new Date('2026-06-13T08:30:00');
+const START_DATE = new Date('2026-05-04');
+const END_DATE = new Date('2026-06-14');
+
+function dateKey(d) {
+  return d.toISOString().slice(0,10);
+}
+
+// Generate all days May 4 → June 14
+const allDays = [];
+const d = new Date(START_DATE);
+while (d <= END_DATE) {
+  allDays.push(new Date(d));
+  d.setDate(d.getDate()+1);
+}
+
+// Training schedule pattern (repeating weekly Mon-Sun)
+// Week 1 starts May 5 (Mon). May 4 = Sunday (week 0 Sunday = hockey+shop)
+const WEEK_SCHEDULE = {
+  0: { // Sunday
+    type:'rest', label:'Rest & Prep',
+    activities:['hockey','shop'],
+    intensity:'low',
+    trainingNote:'Hockey match + weekly meal prep. After the game, batch cook for the entire week.',
+  },
+  1: { // Monday
+    type:'gym', label:'Upper Body',
+    activities:['gym'],
+    intensity:'moderate',
+    trainingNote:'Upper body and grip focus. No bike today. Max 45 min in the gym.',
+  },
+  2: { // Tuesday
+    type:'double', label:'Bike + Tempo Run',
+    activities:['bike','run'],
+    intensity:'high',
+    trainingNote:'Double day: 26 km commute + 10–12 km tempo run at 6:00 min/km. Electrolyte tab on commute.',
+  },
+  3: { // Wednesday
+    type:'hard', label:'Legs + Hockey',
+    activities:['gym','hockey'],
+    intensity:'high',
+    trainingNote:'Heavy leg session (squats/deadlifts, 5–8 reps). Hockey evening. Anabolic window critical.',
+  },
+  4: { // Thursday
+    type:'double', label:'Bike + Easy Run',
+    activities:['bike','run'],
+    intensity:'moderate',
+    trainingNote:'Double day: 26 km commute + 6–8 km easy run at 6:30 min/km. Keep the bike relaxed.',
+  },
+  5: { // Friday
+    type:'taper', label:'Bike Only',
+    activities:['bike'],
+    intensity:'low',
+    trainingNote:'Taper day. Bike commute only — no running. Rest, sleep, prepare for the long run.',
+  },
+  6: { // Saturday
+    type:'longrun', label:'Long Run',
+    activities:['run'],
+    intensity:'high',
+    trainingNote:'Long run day. Eat a big carb breakfast 2 hours before. Practice fuelling from km 20.',
+  }
+};
+
+// Long run distances by week number (1-indexed)
+const LONG_RUN_DIST = { 1:'18 km', 2:'18 km', 3:'25 km', 4:'30 km', 5:'15 km', 6:'10 km shakeout' };
+
+// Week 6 special overrides (Mon Jun 8 → Sun Jun 14)
+const WEEK6_OVERRIDES = {
+  '2026-06-08': { label:'Maintain', trainingNote:'Week 6 starts. Eat exactly as previous weeks. Keep full-fat versions.' },
+  '2026-06-09': { label:'Maintain', trainingNote:'Last proper double day. Last tempo run before the race. Enjoy it.' },
+  '2026-06-10': { label:'Start Shift', trainingNote:'Reduce gym to shakeout only — no failure. Start swapping fat for carbs. Switch to white pasta tonight.' },
+  '2026-06-11': { label:'Carb Load', trainingNote:'Switch to white rice and white pasta. No beans today. Drink 3–4 L water + electrolyte tab. CLIP TOENAILS TONIGHT.' },
+  '2026-06-12': { label:'Race Eve', trainingNote:'Complete rest. Big lunch, small dinner by 18:30. Avoid beans, broccoli, spicy food. Bed by 21:30. Lay out your kit.' },
+  '2026-06-13': { type:'race', label:'RACE DAY', activities:['race'], intensity:'max', trainingNote:'Mud Masters Marathon. 08:30 start. Target: 6:00 min/km. Execute the plan.' },
+  '2026-06-14': { type:'rest', label:'Recovery', activities:['rest'], intensity:'none', trainingNote:'Full rest. Recover, celebrate, eat whatever you want. No meal prep this week.' }
+};
+
+// Meals data
+const MEALS_BY_TYPE = {
+  default: [
+    { time:'Breakfast', name:'Power oats', macros:'~650 kcal · 40g protein',
+      ing:['100g rolled oats','1 scoop whey protein','150ml whole milk','2 tbsp full-fat Greek yogurt','1 tbsp peanut butter','100g frozen berries'],
+      method:'Mix oats, protein powder and milk in a jar the night before. Top with yogurt, peanut butter and berries in the morning.',
+      tip:'Prep this the night before — grab and go.' },
+    { time:'Lunch', name:'Performance bowl', macros:'~950 kcal · 55g protein',
+      ing:['150g dry brown rice (precooked)','200g ground beef 15% or chicken thighs','60g black beans/chickpeas','200g frozen broccoli'],
+      method:'Reheat prepped rice, meat and beans. Add broccoli.',
+      tip:null },
+    { time:'Snack', name:'Banana bread slice', macros:'~310 kcal · 18g protein',
+      ing:['1–2 thick slices banana bread (baked Sunday)'],
+      method:'Eat 60–90 min before gym or run.',
+      tip:null },
+    { time:'Dinner', name:'Pasta fuel', macros:'~820 kcal · 45g protein',
+      ing:['100g whole-wheat pasta','80g ground beef or tuna in olive oil','40ml tomato sauce','40g spinach','Grated full-fat cheese'],
+      method:'Reheat prepped pasta, top with cheese.',
+      tip:null },
+    { time:'Evening snack', name:'Recovery kwark', macros:'~350 kcal · 25g protein',
+      ing:['250g volle kwark (full-fat quark)','10–15 walnuts or almonds'],
+      method:'30 min before bed. Slow-release protein overnight.',
+      tip:'Casein protein releases over 8 hours — protects muscle mass while you sleep.' }
+  ],
+  high: [
+    { time:'Breakfast', name:'Power oats', macros:'~650 kcal · 40g protein',
+      ing:['100g rolled oats','1 scoop whey protein','150ml whole milk','2 tbsp full-fat Greek yogurt','1 tbsp peanut butter','100g frozen berries','+ extra banana for double days'],
+      method:'Pre-prepped jar. Add extra banana today.',
+      tip:null },
+    { time:'Pre-run snack', name:'Carb boost', macros:'~200 kcal',
+      ing:['1 ripe banana','Electrolyte tab in 500ml water'],
+      method:'Eat 60 min before the run. Non-negotiable on double days.',
+      tip:'Your bike commute will have burned through glycogen — don\'t run on empty.' },
+    { time:'Lunch', name:'Performance bowl — large', macros:'~1,100 kcal · 65g protein',
+      ing:['180g dry brown rice','220g ground beef or chicken thighs','80g black beans/chickpeas','200g green beans or broccoli'],
+      method:'Larger portion. Add olive oil drizzle.',
+      tip:null },
+    { time:'Post-workout', name:'Anabolic window', macros:'~400 kcal · 35g protein',
+      ing:['1 banana bread slice','250ml whole milk'],
+      method:'Within 45 minutes of finishing your run or gym session.',
+      tip:'This stops muscle breakdown (catabolism). Do not skip on double days.' },
+    { time:'Dinner', name:'Pasta fuel — large', macros:'~900 kcal · 48g protein',
+      ing:['120g whole-wheat pasta','80g ground beef or tuna in olive oil','50ml tomato sauce','50g spinach','Grated cheese'],
+      method:'Larger portion. Fully top up glycogen for tomorrow.',
+      tip:null },
+    { time:'Evening snack', name:'Recovery kwark', macros:'~350 kcal · 25g protein',
+      ing:['250g volle kwark','10–15 walnuts'],
+      method:'Before bed.',
+      tip:null }
+  ],
+  longrun: [
+    { time:'Breakfast (2 hrs before)', name:'Power oats — race version', macros:'~700 kcal · 42g protein',
+      ing:['120g rolled oats','1 scoop whey protein','150ml whole milk','2 tbsp Greek yogurt','1 tbsp peanut butter','1 ripe banana sliced in','100g frozen berries'],
+      method:'Larger portion. Set alarm — you need the full 2 hours to digest.',
+      tip:'The extra banana adds fast carbs on top of the slow-burning oat base.' },
+    { time:'During run', name:'In-run fuelling', macros:'40–60g carbs per hour from km 20',
+      ing:['Energy gels or chews (40–60g carbs/hr)','Or: banana pieces, honey sachets, medjool dates','500ml water + electrolyte tab per hour'],
+      method:'Practice eating while running. Start from km 20, every 45–60 min.',
+      tip:'This is the most critical skill for avoiding the wall at km 30. Practice it now.' },
+    { time:'Post-run (within 45 min)', name:'Recovery combo', macros:'~600 kcal · 50g protein',
+      ing:['250g volle kwark','2 slices banana bread','250ml whole milk'],
+      method:'Largest post-workout meal of the week.',
+      tip:null },
+    { time:'Lunch', name:'Performance bowl — recovery', macros:'~1,000 kcal · 58g protein',
+      ing:['160g dry brown rice','220g ground beef or chicken thighs','80g black beans/chickpeas','200g broccoli','Drizzle olive oil'],
+      method:'2–3 hours after the run.',
+      tip:null },
+    { time:'Dinner', name:'Pasta fuel — full recovery', macros:'~900 kcal · 48g protein',
+      ing:['120g whole-wheat pasta','80g ground beef or tuna in olive oil','50ml tomato sauce','50g spinach','Generous grated cheese'],
+      method:'Large dinner. Full repair mode tonight.',
+      tip:null },
+    { time:'Evening snack', name:'Recovery kwark', macros:'~350 kcal · 25g protein',
+      ing:['250g volle kwark','15 walnuts'],
+      method:'Before bed.',
+      tip:null }
+  ],
+  sunday: [
+    { time:'Pre-hockey', name:'Power oats — match version', macros:'~700 kcal · 42g protein',
+      ing:['120g rolled oats','1 scoop whey protein','150ml whole milk','2 tbsp Greek yogurt','1 tbsp peanut butter','1 banana'],
+      method:'Eat 90–120 min before the match.',
+      tip:null },
+    { time:'Post-match + batch cook', name:'Performance bowl — cook the full week', macros:'Eat one portion; prep 5 more',
+      ing:['Cook 750g dry brown rice','Cook 1 kg ground beef or chicken thighs','3 tins black beans/chickpeas','1 kg frozen broccoli/green beans'],
+      method:'Eat one portion now. Divide the rest into 5 containers. 45–60 min total.',
+      tip:'This Sunday session saves you every day this week.' },
+    { time:'Afternoon baking', name:'Bake 2 banana bread loaves', macros:'10 slices per loaf',
+      ing:['8–10 overripe bananas','400g rolled oats (blend to flour)','8 scoops (240g) whey protein','8 large eggs','200ml whole milk','4 tbsp peanut butter','2 tbsp baking powder'],
+      method:'Double batch — bake at 180°C for 45–50 min. Slice, store in fridge.',
+      tip:'Overripe bananas (black spots) make it sweeter naturally — no added sugar.' },
+    { time:'Evening prep', name:'Prep 5 overnight oat jars', macros:'Per jar: ~650 kcal',
+      ing:['5 × 100g rolled oats','5 × 1 scoop protein powder','5 × 150ml whole milk','Store yogurt, peanut butter and berries separately'],
+      method:'Fill 5 jars. Add toppings each morning.',
+      tip:null },
+    { time:'Evening snack', name:'Recovery kwark', macros:'~350 kcal · 25g protein',
+      ing:['250g volle kwark','10–15 walnuts'],
+      method:'Before bed.',
+      tip:null }
+  ],
+  race: [],
+  recovery: [
+    { time:'Within 30 min of finish', name:'Emergency recovery', macros:'~400 kcal · 25g protein',
+      ing:['250ml chocolate milk OR protein shake','1 ripe banana','500ml water with electrolytes'],
+      method:'Get this in within 30 minutes. Your glycogen is empty.',
+      tip:'Chocolate milk has the ideal 3:1 carb-to-protein ratio. Better than most sports drinks.' },
+    { time:'Celebration meal', name:'Eat whatever you want', macros:'No rules today',
+      ing:['Big burger, massive pizza, loaded pasta — your choice','Full-fat, full-flavour'],
+      method:'You burned 3,000–4,000 calories in the race. Your body will absorb everything.',
+      tip:'You earned this. Every Wednesday leg session, every double day, every oat jar. No guilt.' },
+    { time:'Evening', name:'Soft recovery', macros:'~2,800 kcal total today',
+      ing:['Volle kwark before bed','Snack on what feels good','Protein and sleep'],
+      method:'No structure today. Listen to your body.',
+      tip:null }
+  ]
+};
+
+// Exercises by day type
+const EXERCISES = {
+  gym_upper: [
+    { name:'Pull-ups', sets:'4 × max reps', note:'Add weight from week 3' },
+    { name:'Bent-over row', sets:'3 × 10', note:'60–90 s rest' },
+    { name:'Overhead press', sets:'3 × 10', note:'' },
+    { name:'Dead hang / farmer carry', sets:'3 × 30 s', note:'Grip & obstacle prep' },
+    { name:'Face pulls', sets:'3 × 15', note:'' },
+    { name:'Plank hold', sets:'3 × 45 s', note:'' }
+  ],
+  gym_legs: [
+    { name:'Back squat', sets:'5 × 5', note:'85% 1RM — weeks 1–4' },
+    { name:'Romanian deadlift', sets:'4 × 6', note:'' },
+    { name:'Bulgarian split squat', sets:'3 × 8 each', note:'' },
+    { name:'Box jump', sets:'3 × 5', note:'Explosive — no fatigue' },
+    { name:'Calf raise', sets:'3 × 15', note:'' }
+  ],
+  gym_shakeout: [
+    { name:'All regular exercises', sets:'–20–30% weight', note:'Do NOT go to failure' },
+    { name:'Stop each set 2–3 reps early', sets:'—', note:'Stimulate, don\'t destroy' }
+  ]
+};
+
+// Week 6 meal overrides
+const W6_MEALS = {
+  '2026-06-10': [
+    { time:'Breakfast', name:'Power oats — fat reduced', macros:'~600 kcal · 40g protein',
+      ing:['100g rolled oats','1 scoop whey protein','150ml whole milk','2 tbsp Greek yogurt','1 tbsp peanut butter (↓ from 2)','1 tbsp honey (replaces fat calories)','100g frozen berries'],
+      method:'Same calories, more carbs. This starts shifting your fuel mix toward race day.',
+      tip:'Small swap, big signal. Start the glycogen supercompensation process.' },
+    { time:'Lunch', name:'Performance bowl + extra rice', macros:'~1,000 kcal · 55g protein',
+      ing:['180g dry brown rice (extra portion)','200g ground beef or chicken thighs','40g beans (reduced)','200g broccoli — last cruciferous veg until Sunday'],
+      method:'Extra rice, fewer beans.',
+      tip:null },
+    { time:'Dinner', name:'White pasta — first switch', macros:'~800 kcal · 42g protein',
+      ing:['100g white pasta (switch from whole-wheat)','80g lean beef or tuna in olive oil','40ml tomato sauce','40g spinach','Small sprinkle of cheese only'],
+      method:'First white pasta of taper week.',
+      tip:'From now on: white carbs only. No more brown rice or whole-wheat pasta until after the race.' },
+    { time:'Evening snack', name:'Recovery kwark', macros:'~350 kcal · 25g protein',
+      ing:['250g volle kwark','10 walnuts (slightly reduced)'],
+      method:'Increase water to 3 litres today.',
+      tip:null }
+  ],
+  '2026-06-11': [
+    { time:'Breakfast', name:'White oats with honey', macros:'~650 kcal · 38g protein',
+      ing:['100g white rolled oats','1 scoop whey protein','150ml whole milk','2 tbsp Greek yogurt','1 tbsp honey (no peanut butter)','1 ripe banana sliced in'],
+      method:'Skip peanut butter — reduce fat, maximise carb absorption.',
+      tip:'Today is a loading day. Your muscles will absorb every gram of glycogen.' },
+    { time:'Lunch', name:'White rice bowl — no beans', macros:'~1,000 kcal · 55g protein',
+      ing:['180g dry white rice','200g chicken thighs or lean beef','No beans today','200g green beans (low fiber)'],
+      method:'White rice only. No beans. Calories and protein without gut fermentation.',
+      tip:'Skipping beans protects your race. Beans ferment and cause gas at race pace.' },
+    { time:'Snack', name:'Banana bread + electrolytes', macros:'~310 kcal · 18g protein',
+      ing:['1–2 slices banana bread','500ml water with electrolyte tab'],
+      method:'Drink the electrolyte water alongside.',
+      tip:null },
+    { time:'Dinner', name:'White pasta — loading portion', macros:'~900 kcal · 48g protein',
+      ing:['130g white pasta','80g lean chicken or tuna in olive oil','50ml tomato sauce','30g spinach','Small cheese sprinkle'],
+      method:'Eat before 19:30. Drink 500ml water with this meal.',
+      tip:'Aim for 3–4 litres water today. Glycogen is stored with water.' },
+    { time:'Evening snack', name:'Light kwark — earlier', macros:'~300 kcal · 22g protein',
+      ing:['200g volle kwark (slightly less)','5–6 walnuts only','Drizzle of honey'],
+      method:'Eat by 21:00. Lighter stomach than usual.',
+      tip:null }
+  ],
+  '2026-06-12': [
+    { time:'Breakfast (07:30)', name:'White oats — large', macros:'~720 kcal · 38g protein',
+      ing:['120g white rolled oats','1 scoop whey protein','180ml whole milk','2 tbsp Greek yogurt','1 tbsp honey','1 ripe banana','No peanut butter'],
+      method:'Low fat, high carb. Eat slowly.',
+      tip:'High-carb, low-fat day. Fat slows gastric emptying — keep everything moving cleanly.' },
+    { time:'Lunch (12:00) — THE MAIN EVENT', name:'White pasta race-eve load', macros:'~1,050 kcal · 52g protein',
+      ing:['150g white pasta','100g lean chicken breast (not thighs — lower fat)','60ml plain tomato sauce','30g spinach','No cheese or tiny sprinkle only','500ml water alongside'],
+      method:'Eat at noon — 8+ hours to digest. No heavy fats, no beans, no broccoli.',
+      tip:'Eat until comfortably full — not stuffed. Most important meal of the week.' },
+    { time:'Snack (15:00)', name:'Banana bread + banana', macros:'~420 kcal · 20g protein',
+      ing:['1–2 slices banana bread','1 ripe banana','500ml water'],
+      method:'Your gut knows this — easy to digest.',
+      tip:null },
+    { time:'Dinner (18:00) — keep small', name:'White rice with chicken OR jam toast', macros:'~500 kcal · 30g protein',
+      ing:['Option A: 100g white rice + 80g plain chicken + 30g spinach','Option B: 3 slices white bread + 2 tbsp jam/honey + 1 boiled egg'],
+      method:'Eat by 18:30. Small stomach going into the night.',
+      tip:'Option B (bread + jam) is race-proven. Simple sugars, zero fibre, zero risk.' },
+    { time:'Evening (20:00)', name:'Light kwark — no nuts', macros:'~200 kcal',
+      ing:['200g volle kwark','Honey drizzle','No nuts tonight — zero fibre/fat risk'],
+      method:'Eat by 20:30 latest. Set alarm for 05:00. Lay out kit, gels and shoes.',
+      tip:null }
+  ],
+  '2026-06-13': 'race',
+  '2026-06-14': 'recovery'
+};
+
+// ======== STATE ========
+let currentDayIndex = 0;
+let currentKitchenWeek = 1;
+let shopChecked = {};
+
+// ======== HELPERS ========
+function getWeekNum(date) {
+  // Week 1 = May 4 (Sun) → May 10. Week 6 = Jun 8 → Jun 14
+  const diff = Math.floor((date - START_DATE) / (7*24*3600*1000));
+  return Math.min(Math.max(diff+1, 1), 6);
+}
+function getDayOfWeek(date) { return date.getDay(); } // 0=Sun
+
+function getDayData(date) {
+  const key = dateKey(date);
+  const dow = getDayOfWeek(date);
+  const weekNum = getWeekNum(date);
+  const base = { ...WEEK_SCHEDULE[dow] };
+
+  // Apply week 6 overrides
+  if (WEEK6_OVERRIDES[key]) {
+    Object.assign(base, WEEK6_OVERRIDES[key]);
+  }
+
+  // Long run distance
+  if (dow === 6 && base.type === 'longrun') {
+    base.longRunDist = LONG_RUN_DIST[weekNum] || '18 km';
+  }
+
+  base.weekNum = weekNum;
+  base.isOddWeek = weekNum % 2 === 1; // beans rotation
+  base.bean = base.isOddWeek ? 'black beans' : 'chickpeas';
+
+  return base;
+}
+
+function getMealsForDay(date) {
+  const key = dateKey(date);
+  if (W6_MEALS[key]) {
+    if (W6_MEALS[key] === 'race') return MEALS_BY_TYPE.race;
+    if (W6_MEALS[key] === 'recovery') return MEALS_BY_TYPE.recovery;
+    return W6_MEALS[key];
+  }
+  const data = getDayData(date);
+  const dow = getDayOfWeek(date);
+  if (dow === 0) return MEALS_BY_TYPE.sunday;
+  if (data.type === 'race') return MEALS_BY_TYPE.race;
+  if (data.intensity === 'high') return MEALS_BY_TYPE.high;
+  if (data.type === 'longrun') return MEALS_BY_TYPE.longrun;
+  return MEALS_BY_TYPE.default;
+}
+
+function getMacrosForDay(date) {
+  const data = getDayData(date);
+  const key = dateKey(date);
+  if (key === '2026-06-13') return null;
+  if (key === '2026-06-14') return { kcal:3000, prot:180, carb:350, fat:90 };
+  if (data.intensity === 'high') return { kcal:3700, prot:195, carb:510, fat:95 };
+  if (data.type === 'longrun') return { kcal:3800, prot:195, carb:525, fat:90 };
+  if (data.intensity === 'low') return { kcal:2900, prot:185, carb:340, fat:85 };
+  // Week 6 overrides
+  if (key === '2026-06-10') return { kcal:3400, prot:195, carb:440, fat:80 };
+  if (key === '2026-06-11') return { kcal:3600, prot:195, carb:520, fat:75 };
+  if (key === '2026-06-12') return { kcal:3200, prot:175, carb:480, fat:60 };
+  return { kcal:3200, prot:195, carb:380, fat:95 };
+}
+
+function formatDate(date) {
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return `${days[date.getDay()]} ${date.getDate()} ${months[date.getMonth()]}`;
+}
+
+function formatShortDate(date) {
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  return `${days[date.getDay()]} ${date.getDate()}`;
+}
+
+// ======== TODAY PAGE ========
+let openCards = {};
+
+function buildTodayHero(date, data) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const isToday = dateKey(date) === dateKey(today);
+  const key = dateKey(date);
+  const daysToRace = Math.ceil((RACE_DATE - date) / (24*3600*1000));
+  const totalDays = allDays.length;
+  const dayNum = Math.floor((date - START_DATE) / (24*3600*1000)) + 1;
+  const pct = Math.round((dayNum / totalDays) * 100);
+
+  const badgeMap = {
+    gym: '<span class="badge badge-blue">Gym</span>',
+    bike: '<span class="badge badge-green">Bike 26km</span>',
+    run: `<span class="badge badge-accent">${data.type==='longrun' ? 'Long Run '+(data.longRunDist||'') : 'Run'}</span>`,
+    hockey: '<span class="badge badge-purple">Hockey</span>',
+    shop: '<span class="badge badge-orange">Shop & Prep</span>',
+    rest: '<span class="badge badge-green">Recovery</span>',
+    race: '<span class="badge badge-red">RACE DAY</span>'
+  };
+
+  const badges = (data.activities||[]).map(a => badgeMap[a]||'').join('');
+
+  let intensityColor = 'var(--text3)';
+  if (data.intensity === 'high' || data.intensity === 'max') intensityColor = 'var(--red)';
+  else if (data.intensity === 'moderate') intensityColor = 'var(--orange)';
+  else if (data.intensity === 'low' || data.intensity === 'none') intensityColor = 'var(--teal)';
+
+  const raceStr = key === '2026-06-13' ? 'RACE DAY' : (daysToRace <= 0 ? 'Done!' : `${daysToRace}d to race`);
+
+  document.getElementById('today-hero').innerHTML = `
+    <div class="today-hero">
+      <div class="today-meta">${isToday ? 'Today · ' : ''}Week ${data.weekNum} of 6 · ${raceStr}</div>
+      <div class="today-date">${formatDate(date)}</div>
+      <div class="today-subtitle">${data.label}${data.type==='race' ? ' · 08:30 Start' : ''}</div>
+      <div class="today-badges">${badges}</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="progress-label">Day ${dayNum} of ${totalDays} · <span>${pct}%</span> of training complete</div>
+    </div>`;
+}
+
+function buildSectionTabs(data) {
+  const key = dateKey(allDays[currentDayIndex]);
+  const sections = [];
+  const dow = getDayOfWeek(allDays[currentDayIndex]);
+
+  if (data.type !== 'race') sections.push({ id:'training', label:'Training' });
+  sections.push({ id:'nutrition', label:'Nutrition' });
+  if (dow === 0) sections.push({ id:'prep', label:'Sunday Prep' });
+  if (data.type === 'race') sections.push({ id:'raceplan', label:'Race Plan' });
+
+  document.getElementById('section-tabs').innerHTML = sections.map((s, i) =>
+    `<button class="section-tab ${i===0?'active':''}" onclick="switchSection('${s.id}', this)">${s.label}</button>`
+  ).join('');
+}
+
+function switchSection(id, btn) {
+  document.querySelectorAll('.section-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section-block').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById('section-'+id);
+  if (el) el.classList.add('active');
+}
+
+function buildTrainingSection(date, data) {
+  const key = dateKey(date);
+  const dow = getDayOfWeek(date);
+  let html = `<div class="section-block active" id="section-training">`;
+
+  html += `<div class="section-header"><div class="section-num">Training</div><div class="section-title">${data.label}</div></div>`;
+
+  // Macro summary
+  const macros = getMacrosForDay(date);
+  if (macros) {
+    html += `<div class="macro-grid">
+      <div class="macro-card"><div class="macro-val accent">${macros.kcal.toLocaleString()}</div><div class="macro-unit">kcal target</div></div>
+      <div class="macro-card"><div class="macro-val">${macros.prot}g</div><div class="macro-unit">protein</div></div>
+      <div class="macro-card"><div class="macro-val">${macros.carb}g</div><div class="macro-unit">carbs</div></div>
+      <div class="macro-card"><div class="macro-val">${macros.fat}g</div><div class="macro-unit">fat</div></div>
+    </div>`;
+  }
+
+  // Training note card
+  html += `<div class="card">
+    <div class="card-label">Today's focus</div>
+    <div class="card-body">${data.trainingNote}</div>`;
+
+  // Special warnings
+  if (key === '2026-06-11') {
+    html += `<div class="warn-box"><p>Tonight: CLIP YOUR TOENAILS. Long nails + 42 km of mud + wet shoes = lost toenails. Do it now.</p></div>`;
+  }
+  if (key === '2026-06-12') {
+    html += `<div class="warn-box"><p>Avoid: spicy food, beans, lentils, broccoli, cauliflower, cabbage, high-fiber bread. Bed by 21:30. Lay out kit and gels before sleep.</p></div>`;
+  }
+  html += `</div>`;
+
+  // Gym exercises
+  let exercises = null;
+  if (dow === 1 && data.type !== 'race') exercises = EXERCISES.gym_upper;
+  if (dow === 3 && data.type !== 'race') {
+    exercises = key === '2026-06-10' ? EXERCISES.gym_shakeout : EXERCISES.gym_legs;
+  }
+
+  if (exercises) {
+    html += `<div class="card">
+      <div class="card-header">
+        <div><div class="card-label">Gym session</div><div class="card-title">${dow===1 ? 'Upper body & grip' : (key === '2026-06-10' ? 'Shakeout only — no failure' : 'Heavy legs')}</div><div class="card-macros">Max 45 minutes</div></div>
+      </div>
+      <div class="exercise-grid">
+        ${exercises.map(e => `<div class="ex-row"><div><div class="ex-name">${e.name}</div>${e.note ? `<div class="ex-note">${e.note}</div>` : ''}</div><div class="ex-sets">${e.sets}</div></div>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  // Long run note
+  if (data.type === 'longrun') {
+    html += `<div class="card">
+      <div class="card-label">Long run</div>
+      <div class="card-title">${data.longRunDist}</div>
+      <div class="card-body" style="margin-top:8px;">Eat carb breakfast 2 hours before. Run at comfortable effort. Practice in-run fuelling from km 20 — 40–60g carbs per hour. If you feel the pace dropping after km 25, take a gel immediately.</div>
+      <div class="tip-box"><p>This run is about time on feet, not pace. The fuelling practice is the main event.</p></div>
+    </div>`;
+  }
+
+  html += `</div>`;
+  return html;
+}
+
+function buildNutritionSection(date, data) {
+  const meals = getMealsForDay(date);
+  let html = `<div class="section-block" id="section-nutrition">`;
+  html += `<div class="section-header"><div class="section-num">Nutrition</div><div class="section-title">Daily fuel plan</div></div>`;
+  html += `<div class="card-body" style="margin-bottom:16px;color:var(--text2);font-size:14px;">Beans this week: <strong style="color:var(--accent)">${data.bean}</strong> — alternates every week.</div>`;
+
+  if (meals.length === 0) {
+    html += `<div class="card"><div class="card-body">Race day — see Race Plan tab for the full timing.</div></div>`;
+  }
+
+  meals.forEach((meal, i) => {
+    const cardId = `meal-${i}`;
+    html += `<div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-label">${meal.time}</div>
+          <div class="card-title">${meal.name}</div>
+          <div class="card-macros">${meal.macros}</div>
+        </div>
+        <button class="card-toggle" onclick="toggleCard('${cardId}', this)">Details</button>
+      </div>
+      <div class="card-detail" id="${cardId}">
+        <div class="detail-label">Ingredients</div>
+        <ul class="ing-list">${meal.ing.map(i => `<li>${i}</li>`).join('')}</ul>
+        <div class="detail-label">Method</div>
+        <div class="method-text">${meal.method}</div>
+        ${meal.tip ? `<div class="tip-box"><p>${meal.tip}</p></div>` : ''}
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function buildRacePlanSection() {
+  const timeline = [
+    {time:'05:00', title:'Wake up', desc:'Alarm. Drink 250ml water immediately. Put your kit on. No food yet.',highlight:false,race:false},
+    {time:'05:30', title:'Pre-race breakfast', desc:'80–100g white oats with honey OR 3 slices white bread with jam. 1 coffee if that\'s your normal routine. 500ml water with electrolytes. Eat slowly.',highlight:true,race:false},
+    {time:'07:45', title:'Final fuel — 45 min before', desc:'Half a slice of banana bread OR 1 sports gel. Small sips of water only. No more solids after this.',highlight:false,race:false},
+    {time:'08:00', title:'Warm-up & start pen', desc:'Light jog, leg swings, arm circles. Check gels are in pocket. Trust the training.',highlight:false,race:false},
+    {time:'08:30', title:'RACE START', desc:'Target: 6:00 min/km. Start conservative — the first 10 km will feel easy. Resist going faster. Your pace bank is built for 42 km.',highlight:false,race:true},
+    {time:'~10:00 (km 20–25)', title:'In-race fuelling begins', desc:'First gel. 40–60g carbs per hour from here. Every 45–60 min. Mud Masters has banana stations — use them. Carry 3–4 gels as backup.',highlight:false,race:false},
+    {time:'~11:00 (km 30)', title:'The wall zone', desc:'This is where most runners blow up. If you\'ve fuelled correctly you should feel strong. If pace is dropping — take a gel immediately, don\'t wait.',highlight:false,race:false},
+    {time:'~13:00', title:'Finish line', desc:'Estimated finish at 6:00 pace. Cross it. Medal on. Chocolate milk within 30 minutes.',highlight:true,race:false}
+  ];
+
+  let html = `<div class="section-block" id="section-raceplan">
+    <div class="section-header"><div class="section-num">Race Day</div><div class="section-title">Saturday 13 June · 08:30</div></div>
+    <div class="timeline">`;
+
+  timeline.forEach(item => {
+    html += `<div class="tl-item">
+      <div class="tl-left">
+        <div class="tl-time-tag">${item.time}</div>
+        <div class="tl-dot ${item.race?'race':item.highlight?'highlight':''}"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-right">
+        <div class="tl-title">${item.title}</div>
+        <div class="tl-desc">${item.desc}</div>
+      </div>
+    </div>`;
+  });
+  html += `</div></div>`;
+  return html;
+}
+
+function buildPrepSection(date) {
+  const dow = getDayOfWeek(date);
+  if (dow !== 0) return '';
+  const key = dateKey(date);
+  const weekNum = getWeekNum(date);
+  if (key === '2026-06-14') return `<div class="section-block" id="section-prep"><div class="card"><div class="card-body">No prep this week — you just ran a marathon. Rest.</div></div></div>`;
+
+  const bean = weekNum % 2 === 1 ? 'black beans' : 'chickpeas';
+  const beanNote = weekNum % 2 === 1 ? 'Keep some tin liquid — it has fibre and protein.' : 'Rinse chickpeas, add 2 tbsp tahini to the bowls.';
+
+  let html = `<div class="section-block" id="section-prep">
+    <div class="section-header"><div class="section-num">Sunday Prep</div><div class="section-title">Week ${weekNum} batch cook</div></div>
+    <div class="prep-order-card">
+      <div class="detail-label" style="margin-bottom:12px;">Prep order — ~60 min total</div>
+      <div class="prep-step"><div class="prep-num">1</div><div class="prep-text"><strong>Start the rice cooker</strong> — 750g dry brown rice. Set and forget (~40 min).</div></div>
+      <div class="prep-step"><div class="prep-num">2</div><div class="prep-text"><strong>Brown the meat</strong> — 1 kg ground beef or chicken thighs in its own fat. Season lightly.</div></div>
+      <div class="prep-step"><div class="prep-num">3</div><div class="prep-text"><strong>Mix banana bread batter & into the oven</strong> — double batch (2 loaves), 180°C, 45–50 min. Timer on.</div></div>
+      <div class="prep-step"><div class="prep-num">4</div><div class="prep-text"><strong>While bread bakes</strong> — divide rice + meat + ${bean} + broccoli into 5 containers. ${beanNote}</div></div>
+      <div class="prep-step"><div class="prep-num">5</div><div class="prep-text"><strong>Fill 5 overnight oat jars</strong> — 100g oats + 1 scoop protein + 150ml milk each. Tops go in separately.</div></div>
+      <div class="prep-step"><div class="prep-num">6</div><div class="prep-text"><strong>Bread out of oven</strong> — slice, cool, store in fridge. One loaf lasts ~5 days.</div></div>
+    </div>
+    <div class="tip-box"><p>This 60-minute session saves you ~30 min of cooking every single weekday. Everything in the fridge, grab and go.</p></div>
+  </div>`;
+  return html;
+}
+
+function toggleCard(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const isOpen = el.classList.toggle('open');
+  btn.textContent = isOpen ? 'Close' : 'Details';
+  if (isOpen) btn.style.color = 'var(--accent)';
+  else btn.style.color = '';
+}
+
+function renderToday() {
+  const date = allDays[currentDayIndex];
+  const data = getDayData(date);
+  const key = dateKey(date);
+  const dow = getDayOfWeek(date);
+
+  buildTodayHero(date, data);
+  buildSectionTabs(data);
+
+  // Nav buttons
+  document.getElementById('btn-prev').disabled = currentDayIndex === 0;
+  document.getElementById('btn-next').disabled = currentDayIndex === allDays.length - 1;
+  document.getElementById('day-counter-num').textContent = currentDayIndex + 1;
+
+  let sections = '';
+  if (key === '2026-06-13') {
+    sections += buildRacePlanSection();
+    sections += buildNutritionSection(date, data);
+  } else {
+    sections += buildTrainingSection(date, data);
+    sections += buildNutritionSection(date, data);
+    if (dow === 0) sections += buildPrepSection(date);
+  }
+
+  document.getElementById('today-sections').innerHTML = sections;
+  document.querySelectorAll('.section-block')[0]?.classList.add('active');
+}
+
+function navigateDay(dir) {
+  currentDayIndex = Math.max(0, Math.min(allDays.length-1, currentDayIndex+dir));
+  openCards = {};
+  renderToday();
+  document.getElementById('page-today').scrollTo?.(0,0);
+  window.scrollTo(0,0);
+}
+
+// ======== KITCHEN PAGE ========
+const SHOP_DATA = {
+  'Dairy & fridge': [
+    {name:'Volle kwark (full-fat quark)', qty:'7 × 250g = 1.75 kg'},
+    {name:'Whole milk (volle melk)', qty:'~2.5 litres'},
+    {name:'Full-fat Greek yogurt', qty:'500g'},
+    {name:'Grated full-fat cheese', qty:'200g'},
+    {name:'Eggs', qty:'8 large'}
+  ],
+  'Meat & fish': [
+    {name:'Ground beef 15% fat or chicken thighs', qty:'1 kg'},
+    {name:'Tuna in olive oil', qty:'3 tins'}
+  ],
+  'Grains & dry goods': [
+    {name:'Rolled oats', qty:'1.5 kg'},
+    {name:'Brown rice (zilvervliesrijst)', qty:'750g dry'},
+    {name:'Whole-wheat pasta (volkoren)', qty:'500g'},
+    {name:'Whey protein powder', qty:'~12 scoops (360g) — check stock'}
+  ],
+  'Canned & pantry': [
+    {name:'Black beans (week A) or Chickpeas (week B)', qty:'3 tins'},
+    {name:'Tomato pasta sauce', qty:'2 jars'},
+    {name:'Peanut butter', qty:'1 large jar — check stock'},
+    {name:'Baking powder', qty:'Check stock'}
+  ],
+  'Frozen': [
+    {name:'Frozen broccoli or green beans', qty:'1 kg'},
+    {name:'Frozen mixed berries', qty:'500g'}
+  ],
+  'Fresh produce': [
+    {name:'Overripe bananas', qty:'10–12 (8 for bread + 4 for snacks)'},
+    {name:'Walnuts or almonds', qty:'200g'}
+  ],
+  'Sports & electrolytes': [
+    {name:'Energy gels or chews', qty:'4–6 units (for Saturday long run)'},
+    {name:'Electrolyte tabs', qty:'7 (one per commute + Saturday)'}
+  ]
+};
+
+const RECIPES = [
+  {
+    title:'Banana bread (2 loaves)', sub:'10 slices per loaf · Bake Sunday, lasts ~5 days each',
+    ing:['8–10 overripe bananas','400g rolled oats (blended to flour)','8 scoops (240g) whey protein','8 large eggs','200ml whole milk','4 tbsp peanut butter','2 tbsp baking powder'],
+    method:'Blend oats to flour. Mash bananas. Mix all ingredients until smooth. Pour into 2 lined loaf tins. Bake at 180°C for 45–50 min. Cool, slice, refrigerate.',
+    tip:'Black-spotted bananas make this sweeter naturally. No added sugar needed. Stays moist for 5 days in the fridge.'
+  },
+  {
+    title:'Performance bowl (5 portions)', sub:'Batch cook Sunday — reheat daily',
+    ing:['750g dry brown rice','1 kg ground beef 15% fat or chicken thighs','3 tins black beans or chickpeas','1 kg frozen broccoli or green beans'],
+    method:'Cook rice. Brown meat in its own fat. Divide into 5 containers with beans and veg. Refrigerate. Reheat as needed.',
+    tip:'Week A: keep some bean tin liquid. Week B: add 2 tbsp tahini per portion for extra fat and flavour.'
+  },
+  {
+    title:'Overnight oats (5 jars)', sub:'Prep Sunday evening — ready all week',
+    ing:['5 × 100g rolled oats','5 × 1 scoop protein powder','5 × 150ml whole milk'],
+    method:'Fill 5 jars with oats, protein and milk. Seal and refrigerate. Add Greek yogurt (2 tbsp), peanut butter (1 tbsp) and frozen berries (100g) each morning.',
+    tip:'Takes 5 minutes Sunday night. Each jar is ready to grab straight from the fridge.'
+  },
+  {
+    title:'Pasta fuel (3 portions)', sub:'Batch cook — prep 3 days at a time',
+    ing:['500g whole-wheat pasta','2 jars tomato pasta sauce','400g ground beef or tuna in olive oil','200g spinach','Grated full-fat cheese'],
+    method:'Brown meat. Add sauce and spinach. Cook pasta. Toss together. Divide into 3 portions. Refrigerate. Top with cheese when reheating.',
+    tip:'Prep 3 portions Monday and another 2 on Wednesday evening. Pasta keeps well for 3 days in the fridge.'
+  },
+  {
+    title:'Recovery kwark', sub:'No prep — assemble daily',
+    ing:['250g volle kwark (full-fat quark)','10–15 walnuts or almonds'],
+    method:'Open, add nuts. Eat 30 min before bed.',
+    tip:'The casein protein in kwark releases slowly over 8 hours. The fat in the nuts extends this further. Most effective overnight recovery tool in the plan.'
+  }
+];
+
+function renderKitchen() {
+  // Week selector
+  const sel = document.getElementById('week-selector');
+  sel.innerHTML = ['Week 1 (A — black beans)','Week 2 (B — chickpeas)','Week 3 (A — black beans)','Week 4 (B — chickpeas)','Week 5 (A — black beans)','Week 6 (race week)'].map((l,i) =>
+    `<button class="week-sel-btn ${i===currentKitchenWeek-1?'active':''}" onclick="setKitchenWeek(${i+1})">${l}</button>`
+  ).join('');
+
+  const body = document.getElementById('kitchen-body');
+  const bean = currentKitchenWeek % 2 === 1 ? 'black beans' : 'chickpeas';
+
+  let html = `<div class="section-header"><div class="section-num">Week ${currentKitchenWeek}</div><div class="section-title">Sunday shopping list</div></div>`;
+  html += `<div class="card-body" style="margin-bottom:20px;color:var(--text2);">This week use <strong style="color:var(--accent)">${currentKitchenWeek===6 ? 'white rice + white pasta from Thursday' : bean}</strong>.</div>`;
+
+  // Shopping list
+  Object.entries(SHOP_DATA).forEach(([cat, items]) => {
+    html += `<div class="shop-section">
+      <div class="shop-cat-header"><div class="shop-cat-dot"></div>${cat}</div>
+      <div class="shop-items">`;
+    items.forEach((item, i) => {
+      const key = `w${currentKitchenWeek}-${cat}-${i}`;
+      const done = shopChecked[key] ? ' done' : '';
+      html += `<div class="shop-item${done}" onclick="toggleShop('${key}', this)">
+        <div class="check-box"><div class="check-mark"></div></div>
+        <div><div class="shop-name">${item.name}</div><div class="shop-qty">${item.qty}</div></div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  // Sunday prep order
+  html += `<div class="section-header" style="margin-top:32px;"><div class="section-num">Sunday</div><div class="section-title">Prep order</div></div>`;
+  html += `<div class="prep-order-card">
+    <div class="prep-step"><div class="prep-num">1</div><div class="prep-text"><strong>Rice cooker on</strong> — 750g brown rice, ~40 min.</div></div>
+    <div class="prep-step"><div class="prep-num">2</div><div class="prep-text"><strong>Brown the meat</strong> — 1 kg beef or chicken in own fat.</div></div>
+    <div class="prep-step"><div class="prep-num">3</div><div class="prep-text"><strong>Banana bread in oven</strong> — double batch, 180°C, 45–50 min. Timer on.</div></div>
+    <div class="prep-step"><div class="prep-num">4</div><div class="prep-text"><strong>While bread bakes</strong> — pack 5 performance bowls: rice + meat + ${bean} + broccoli.</div></div>
+    <div class="prep-step"><div class="prep-num">5</div><div class="prep-text"><strong>5 overnight oat jars</strong> — 100g oats + scoop protein + 150ml milk each.</div></div>
+    <div class="prep-step"><div class="prep-num">6</div><div class="prep-text"><strong>Prep 3 pasta portions</strong> — cook pasta, brown meat, mix sauce + spinach. Pack in containers.</div></div>
+    <div class="prep-step"><div class="prep-num">7</div><div class="prep-text"><strong>Bread out</strong> — slice when cool, into the fridge. Done.</div></div>
+  </div>`;
+
+  // Recipes
+  html += `<div class="section-header" style="margin-top:32px;"><div class="section-num">Recipes</div><div class="section-title">How to make everything</div></div>`;
+  RECIPES.forEach((r, i) => {
+    html += `<div class="recipe-card">
+      <div class="recipe-header" onclick="toggleRecipe(${i})">
+        <div><div class="recipe-title">${r.title}</div><div class="recipe-sub">${r.sub}</div></div>
+        <div class="chevron" id="chev-${i}">&#8964;</div>
+      </div>
+      <div class="recipe-body" id="recipe-${i}">
+        <div class="detail-label">Ingredients</div>
+        <ul class="ing-list">${r.ing.map(x=>`<li>${x}</li>`).join('')}</ul>
+        <div class="detail-label" style="margin-top:14px;">Method</div>
+        <div class="method-text">${r.method}</div>
+        ${r.tip ? `<div class="tip-box" style="margin-top:12px;"><p>${r.tip}</p></div>` : ''}
+      </div>
+    </div>`;
+  });
+
+  body.innerHTML = html;
+}
+
+function setKitchenWeek(w) {
+  currentKitchenWeek = w;
+  renderKitchen();
+}
+
+function toggleShop(key, el) {
+  shopChecked[key] = !shopChecked[key];
+  el.classList.toggle('done', shopChecked[key]);
+}
+
+function toggleRecipe(i) {
+  const body = document.getElementById('recipe-'+i);
+  const chev = document.getElementById('chev-'+i);
+  const isOpen = body.classList.toggle('open');
+  chev.classList.toggle('open', isOpen);
+}
+
+// ======== OVERVIEW PAGE ========
+function buildCountdown() {
+  const now = new Date();
+  const diff = RACE_DATE - now;
+  const days = Math.max(0, Math.floor(diff / (24*3600*1000)));
+  const hours = Math.max(0, Math.floor((diff % (24*3600*1000)) / (3600*1000)));
+  const mins = Math.max(0, Math.floor((diff % (3600*1000)) / 60000));
+
+  document.getElementById('countdown-bar').innerHTML = `
+    <div class="cd-item"><div class="cd-num">${days}</div><div class="cd-label">Days</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-item"><div class="cd-num">${String(hours).padStart(2,'0')}</div><div class="cd-label">Hours</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-item"><div class="cd-num">${String(mins).padStart(2,'0')}</div><div class="cd-label">Mins</div></div>
+    <div style="margin-left:16px;font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--text3);">until Mud Masters 13 June 08:30</div>`;
+
+  document.getElementById('countdown-inline').textContent = `${days}d ${hours}h`;
+}
+
+function renderOverview() {
+  buildCountdown();
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const body = document.getElementById('overview-body');
+  let html = '';
+
+  const weeks = [
+    { label:'Week 1', dates: allDays.slice(0,7), sub:'May 4–10 · Base building · Long run 18 km' },
+    { label:'Week 2', dates: allDays.slice(7,14), sub:'May 11–17 · Base building · Long run 18 km' },
+    { label:'Week 3', dates: allDays.slice(14,21), sub:'May 18–24 · Build phase · Long run 25 km' },
+    { label:'Week 4', dates: allDays.slice(21,28), sub:'May 25–31 · Peak load · Long run 30 km' },
+    { label:'Week 5', dates: allDays.slice(28,35), sub:'Jun 1–7 · Taper · Long run 15 km' },
+    { label:'Week 6', dates: allDays.slice(35,42), sub:'Jun 8–14 · Race week · June 13 START' }
+  ];
+
+  const pillMap = {
+    gym: 'dc-pill-gym', bike: 'dc-pill-bike',
+    run: 'dc-pill-run', hockey: 'dc-pill-hockey',
+    rest: 'dc-pill-rest', race: 'dc-pill-race', shop: 'dc-pill-shop'
+  };
+  const pillLabel = {
+    gym:'Gym', bike:'Bike', run:'Run', hockey:'Hockey',
+    rest:'Rest', race:'RACE', shop:'Shop'
+  };
+
+  html += `<div class="week-grid">`;
+  weeks.forEach(week => {
+    html += `<div class="week-block">
+      <div class="week-block-header">
+        <div>
+          <div class="week-block-title">${week.label}</div>
+          <div class="week-block-sub">${week.sub}</div>
+        </div>
+      </div>
+      <div class="days-strip">`;
+
+    week.dates.forEach((date, di) => {
+      const key = dateKey(date);
+      const data = getDayData(date);
+      const isToday = key === dateKey(today);
+      const isPast = date < today;
+      const isRace = key === '2026-06-13';
+      let cls = 'day-cell';
+      if (isToday) cls += ' today';
+      if (isPast && !isToday) cls += ' past';
+      if (isRace) cls += ' race';
+
+      const dayIdx = allDays.findIndex(d => dateKey(d) === key);
+      const pills = (data.activities||[]).map(a =>
+        `<div class="dc-pill ${pillMap[a]||'dc-pill-rest'}">${pillLabel[a]||a}</div>`
+      ).join('');
+
+      html += `<div class="${cls}" onclick="goToDay('${key}')">
+        <div class="dc-name">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][date.getDay()]}</div>
+        <div class="dc-num">${date.getDate()}</div>
+        <div class="dc-activities">${pills}</div>
+      </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+  html += `</div>`;
+  body.innerHTML = html;
+}
+
+function goToDay(key) {
+  const idx = allDays.findIndex(d => dateKey(d) === key);
+  if (idx >= 0) {
+    currentDayIndex = idx;
+    showPage('today');
+    renderToday();
+    window.scrollTo(0,0);
+  }
+}
+
+// ======== PAGE ROUTING ========
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const pageOrder = ['today','kitchen','overview'];
+  tabs[pageOrder.indexOf(id)]?.classList.add('active');
+
+  if (id === 'kitchen') renderKitchen();
+  if (id === 'overview') renderOverview();
+  window.scrollTo(0,0);
+}
+
+// ======== INIT ========
+function init() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  // Find today's index, or clamp to range
+  let idx = allDays.findIndex(d => dateKey(d) === dateKey(today));
+  if (idx < 0) idx = today < START_DATE ? 0 : allDays.length - 1;
+  currentDayIndex = idx;
+  renderToday();
+  buildCountdown();
+  setInterval(buildCountdown, 60000);
+}
+
+init();
+
+// Register service worker for PWA / offline support
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
